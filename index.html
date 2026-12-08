@@ -1,700 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CIG Solutions | Boutique Payment Technology Partner for US Payment Solutions Providers</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background: white;
-            color: #161616;
-            padding: 1rem 0;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo img {
-            height: 40px;
-            width: auto;
-            margin-right: 8px;
-        }
-
-        .logo-text {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #161616;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: #161616;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: #0f62fe;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #0f62fe 0%, #002d9c 100%);
-            color: white;
-            padding: 120px 0 80px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff05" points="0,1000 1000,0 1000,1000"/></svg>');
-            background-size: cover;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 300;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .boutique-badge {
-            background: rgba(255,255,255,0.15);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .cta-button {
-            background: #da1e28;
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 4px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: 500;
-        }
-
-        .cta-button:hover {
-            background: #b81921;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(218,30,40,0.3);
-        }
-
-        /* Tenure Highlight Section */
-        .tenure-highlight {
-            background: #002d9c;
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .tenure-stats {
-            display: flex;
-            justify-content: center;
-            gap: 4rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        .tenure-stat {
-            text-align: center;
-        }
-
-        .tenure-number {
-            font-size: 3rem;
-            font-weight: bold;
-            display: block;
-            color: #ffffff;
-        }
-
-        .tenure-label {
-            font-size: 1rem;
-            opacity: 0.9;
-            margin-top: 0.5rem;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 80px 0;
-            background: #f4f4f4;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #161616;
-            font-weight: 600;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-left: 4px solid #0f62fe;
-        }
-
-        .service-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-        }
-
-        .service-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #161616;
-            font-weight: 600;
-        }
-
-        .service-card p {
-            color: #525252;
-            line-height: 1.7;
-        }
-
-        /* About Section */
-        .about {
-            padding: 80px 0;
-            background: white;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.7;
-            color: #525252;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 2rem;
-            background: #0f62fe;
-            color: white;
-            border-radius: 8px;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 80px 0;
-            background: #161616;
-            color: white;
-        }
-
-        .contact-content {
-            text-align: center;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            background: #262626;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid #393939;
-        }
-
-        .contact-icon {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        /* Footer */
-        footer {
-            background: #000000;
-            color: #c6c6c6;
-            text-align: center;
-            padding: 2rem 0;
-        }
-
-        /* Boutique Highlight */
-        .boutique-section {
-            background: linear-gradient(135deg, #002d9c 0%, #0f62fe 100%);
-            color: white;
-            padding: 60px 0;
-            text-align: center;
-        }
-
-        .boutique-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .boutique-card {
-            background: rgba(255,255,255,0.1);
-            padding: 2rem;
-            border-radius: 8px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .boutique-icon {
-            width: 48px;
-            height: 48px;
-            background: #da1e28;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .logo img {
-                height: 32px;
-            }
-
-            .logo-text {
-                font-size: 1.4rem;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .contact-info {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .boutique-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .tenure-stats {
-                gap: 2rem;
-            }
-
-            .tenure-number {
-                font-size: 2.5rem;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .service-card {
-            animation: fadeInUp 0.8s ease-out;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIG Solutions builds, integrates and tests payment technology for the US payments industry. A focused engineering partner with long-standing client relationships.">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>CIG Solutions | Specialty IT Services for the US Payments Industry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --paper-deep: #eee9df;
+      --ink: #201f1c;
+      --muted: #625e56;
+      --line: #d9d2c5;
+      --red: #762632;
+      --red-dark: #591b25;
+      --red-pale: #e8d4d5;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(var(--max), calc(100% - 56px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(248,246,240,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 600 1.35rem var(--serif); white-space: nowrap; }
+    .brand img { width: auto; height: 38px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links .nav-cta { color: var(--red); border: 1px solid var(--red); padding: 9px 17px; }
+    .nav-links .nav-cta:hover { color: white; background: var(--red); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 9px 12px; font: 600 .9rem var(--sans); }
+    .hero { padding: 96px 0 0; }
+    .eyebrow { display: inline-block; color: var(--red); font-size: .76rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; border-bottom: 2px solid var(--red); padding-bottom: 8px; margin-bottom: 26px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 980px; margin-bottom: 0; font: 500 clamp(3rem, 6.5vw, 5.65rem)/.99 var(--serif); letter-spacing: -.035em; }
+    h1 em { color: var(--red); font-weight: 400; }
+    .hero-bottom { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .8fr); gap: 64px; align-items: end; margin-top: 38px; }
+    .hero-copy { max-width: 680px; color: var(--muted); font-size: 1.18rem; line-height: 1.7; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 12px 22px; border: 1px solid var(--red); text-decoration: none; font-size: .9rem; font-weight: 700; transition: .2s ease; }
+    .button-primary { background: var(--red); color: white; }
+    .button-primary:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
+    .button-outline { color: var(--ink); border-color: var(--ink); }
+    .button-outline:hover { color: white; background: var(--ink); }
+    .proof-strip { margin-top: 82px; background: var(--red); color: white; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof { padding: 36px 26px 38px; border-left: 1px solid rgba(255,255,255,.24); }
+    .proof:first-child { border-left: 0; padding-left: 0; }
+    .proof strong { display: block; font: 500 clamp(2.5rem, 4.2vw, 3.8rem)/1 var(--serif); letter-spacing: -.025em; }
+    .proof strong small { font: 400 1rem var(--sans); color: var(--red-pale); }
+    .proof span { display: block; margin-top: 12px; max-width: 210px; color: var(--red-pale); font-size: .88rem; line-height: 1.5; }
+    section { padding: 104px 0; }
+    .section-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 58px; }
+    .section-label { align-self: start; position: sticky; top: 104px; }
+    .section-label b { display: block; color: var(--red); font: italic 2.35rem/1 var(--serif); margin-bottom: 10px; }
+    .section-label span { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .section-title { max-width: 780px; margin-bottom: 18px; font: 500 clamp(2.25rem, 4vw, 3.25rem)/1.08 var(--serif); letter-spacing: -.025em; }
+    .section-intro { max-width: 720px; margin-bottom: 46px; color: var(--muted); font-size: 1.1rem; }
+    .contrast { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); margin-bottom: 50px; }
+    .contrast article { padding: 25px 30px 20px 0; }
+    .contrast article + article { padding: 25px 0 20px 30px; border-left: 1px solid var(--line); }
+    .contrast h3 { margin-bottom: 10px; color: var(--muted); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+    .contrast .ours h3 { color: var(--red); }
+    .contrast ul { list-style: none; margin: 0; padding: 0; }
+    .contrast li { position: relative; padding: 12px 0 12px 22px; border-top: 1px solid var(--line); color: var(--muted); }
+    .contrast li:first-child { border-top: 0; }
+    .contrast li::before { content: "—"; position: absolute; left: 0; color: #a49b8d; }
+    .contrast .ours li { color: var(--ink); font-weight: 600; }
+    .contrast .ours li::before { content: ""; top: 21px; width: 7px; height: 7px; background: var(--red); }
+    .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; }
+    .capability { padding: 23px 0 28px; border-top: 1px solid var(--ink); }
+    .capability h3 { margin-bottom: 7px; font: 600 1.4rem var(--serif); }
+    .capability p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .services { padding-top: 10px; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; }
+    .service { padding: 26px 0 30px; border-top: 1px solid var(--ink); }
+    .service-no { display: block; margin-bottom: 7px; color: var(--red); font: italic 1.15rem var(--serif); }
+    .service h3 { margin-bottom: 9px; font: 600 1.55rem/1.2 var(--serif); }
+    .service p { margin: 0; color: var(--muted); }
+    .service .outcome { display: block; margin-top: 12px; color: var(--ink); font-size: .9rem; font-weight: 700; }
+    .sand { background: var(--paper-deep); border-block: 1px solid var(--line); }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin: 54px 0 60px; }
+    .milestone { position: relative; padding-top: 26px; border-top: 1px solid var(--ink); }
+    .milestone::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+    .milestone strong { display: block; margin-bottom: 8px; font: 500 2.15rem/1 var(--serif); }
+    .milestone p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .relationship-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+    .relationship { padding-top: 20px; border-top: 2px solid var(--line); }
+    .relationship.featured { border-color: var(--red); }
+    .relationship h3 { margin-bottom: 8px; font: 600 1.35rem var(--serif); }
+    .relationship.featured h3 { color: var(--red); }
+    .relationship p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); margin-top: 38px; }
+    .audience { padding: 25px 28px 8px; border-left: 1px solid var(--line); }
+    .audience:first-child { padding-left: 0; border-left: 0; }
+    .audience h3 { margin-bottom: 9px; font: 600 1.35rem var(--serif); }
+    .audience p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .closing { background: var(--red); color: white; }
+    .closing-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 70px; align-items: center; }
+    .closing h2 { max-width: 650px; margin-bottom: 16px; font: 500 clamp(2.4rem, 4.2vw, 3.5rem)/1.06 var(--serif); letter-spacing: -.025em; }
+    .closing-copy { max-width: 570px; margin-bottom: 28px; color: var(--red-pale); font-size: 1.1rem; }
+    .button-light { color: var(--red); background: var(--paper); border-color: var(--paper); }
+    .button-light:hover { color: white; background: transparent; }
+    .contact-details div { padding: 15px 0; border-top: 1px solid rgba(255,255,255,.25); }
+    .contact-details div:last-child { border-bottom: 1px solid rgba(255,255,255,.25); }
+    .contact-details small { display: block; margin-bottom: 4px; color: var(--red-pale); font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .contact-details a, .contact-details address { color: white; font: normal 1.25rem/1.4 var(--serif); text-decoration: none; }
+    .contact-details a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    footer { padding: 25px 0; background: var(--ink); color: #b8b1a5; font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    :focus-visible { outline: 3px solid #bd7a83; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .hero-bottom, .closing-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-actions { justify-content: flex-start; }
+      .section-grid { grid-template-columns: 1fr; gap: 22px; }
+      .section-label { position: static; display: flex; align-items: baseline; gap: 13px; }
+      .section-label b { margin: 0; font-size: 1.8rem; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof:nth-child(3) { border-left: 0; padding-left: 0; }
+      .nav-links { gap: 16px; }
+      .nav-links li:not(:last-child) { display: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .hero { padding-top: 66px; }
+      .hero-bottom { margin-top: 28px; }
+      h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
+      .proof-strip { margin-top: 54px; }
+      .proof { padding: 25px 14px; }
+      .proof:first-child, .proof:nth-child(3) { padding-left: 0; }
+      .proof strong { font-size: 2.55rem; }
+      section { padding: 72px 0; }
+      .section-intro { margin-bottom: 32px; }
+      .contrast, .capability-grid, .service-grid, .relationship-grid, .audience-grid { grid-template-columns: 1fr; }
+      .contrast article, .contrast article + article { padding: 21px 0; border-left: 0; }
+      .contrast article + article { border-top: 1px solid var(--line); }
+      .timeline { grid-template-columns: 1fr 1fr; row-gap: 34px; }
+      .audience, .audience:first-child { padding: 22px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .audience:first-child { border-top: 0; }
+      .nav { min-height: 68px; }
+      .brand { font-size: 1.2rem; }
+      .brand img { height: 32px; }
+      .nav-links .nav-cta { padding: 8px 12px; font-size: .82rem; }
+      .footer-inner { display: block; }
+      .footer-inner span { display: block; margin: 5px 0; }
+    }
+    @media (max-width: 390px) {
+      .timeline { grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav class="container">
-            <div class="logo">
-                <img src="https://www.cigworks.com/images/cig100.png" alt="CIG Solutions Logo">
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <img src="https://www.cigworks.com/images/cig100t.png" alt="">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#services">Capabilities</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a class="nav-cta" href="#contact">Talk to us</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content fade-in">
-                <div class="boutique-badge"><strong>Boutique Payment Technology Partner</strong></div>
-                <h1>US Payments Industry Specialists</h1>
-                <p>CIG Solutions is a boutique IT services company exclusively focused on the US Payment Processing Industry. We have deep industry knowledge, regulatory expertise, and proven long-term partnerships since 2004.</p>
-                <a href="#contact" class="cta-button">Start Your Long-Term Partnership</a>
-            </div>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Specialty IT Services for the US Payments Industry</span>
+        <h1>IT services built around one industry: <em>US payments.</em></h1>
+        <div class="hero-bottom">
+          <p class="hero-copy">CIG Solutions is an engineering partner focused exclusively on the US payments industry. We develop, integrate and test payment software and systems bringing practical domain knowledge to the products and platforms our clients depend on.</p>
         </div>
+      </div>
+      <div class="proof-strip" aria-label="CIG Solutions at a glance">
+        <div class="wrap proof-grid">
+          <div class="proof"><strong>2004</strong><span>Working exclusively in US payments</span></div>
+          <div class="proof"><strong>10+ <small>years</small></strong><span>Average client engagement</span></div>
+          <div class="proof"><strong>17+ <small>years</small></strong><span>Longest-running client relationship</span></div>
+          <div class="proof"><strong>100%</strong><span>Client retention since 2018</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="approach">
+      <div class="wrap section-grid">
+        <div class="section-label"><b>01</b><span>Our approach</span></div>
+        <div>
+          <h2 class="section-title reveal">Payments is not a vertical for us. It is our business.</h2>
+          <p class="section-intro reveal">We have chosen depth over breadth. Our work is concentrated in one industry, so our team understands the systems, constraints and integration challenges that come with building payment technology.</p>
+          <div class="contrast reveal">
+            <article>
+              <h3>A broad-based IT vendor</h3>
+              <ul>
+                <li>Works across multiple industries</li>
+                <li>May need to build payments knowledge during the engagement</li>
+                <li>Resources can be shared across unrelated accounts</li>
+                <li>Often engaged around a defined project or delivery cycle</li>
+              </ul>
+            </article>
+            <article class="ours">
+              <h3>CIG Solutions</h3>
+              <ul>
+                <li>Focused exclusively on the US payments industry</li>
+                <li>Brings payments context from the start</li>
+                <li>Builds dedicated, long-term client teams</li>
+                <li>Works alongside clients as their products evolve</li>
+              </ul>
+            </article>
+          </div>
+          <div class="capability-grid">
+            <article class="capability reveal"><h3>Domain knowledge</h3><p>Payment devices, processor integrations, transaction messages, certification and payment-system testing are familiar territory.</p></article>
+            <article class="capability reveal"><h3>Less ramp-up</h3><p>Existing familiarity with payment environments helps teams spend less time learning the basics and more time solving the actual engineering problem.</p></article>
+            <article class="capability reveal"><h3>Practical quality</h3><p>Experience across payment implementations helps us anticipate edge cases and build meaningful test coverage.</p></article>
+            <article class="capability reveal"><h3>Continuity</h3><p>Long-running teams retain the context behind architectures, integrations and decisions, not just the latest project documentation.</p></article>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Tenure Highlight -->
-    <section class="tenure-highlight">
-        <div class="container">
-            <h2 style="font-size: 2rem; margin-bottom: 1rem; font-weight: 600;">Built for the Long Term</h2>
-            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9;">While others chase short-term projects, at CIG we build lasting partnerships that span decades</p>
-            
-            <div class="tenure-stats">
-                <div class="tenure-stat">
-                    <span class="tenure-number">16+ Years</span>
-                    <div class="tenure-label">Longest Running Client Engagement<br> (2009 - present)</div>
-                </div>
-                <div class="tenure-stat">
-                    <span class="tenure-number">10+ Years</span>
-                    <div class="tenure-label">Average Client Engagement</div>
-                </div>
-                <div class="tenure-stat">
-                    <span class="tenure-number">100%</span>
-                    <div class="tenure-label">Client retention<br>since 2018</div>
-                </div>
-            </div>
+    <section class="services" id="services">
+      <div class="wrap section-grid">
+        <div class="section-label"><b>02</b><span>Capabilities</span></div>
+        <div>
+          <h2 class="section-title reveal">The engineering work payment companies need.</h2>
+          <p class="section-intro reveal">We help payment technology companies build products, connect systems and improve reliability. Our work can support a defined delivery or become an ongoing extension of your engineering team.</p>
+          <div class="service-grid">
+            <article class="service reveal">
+              <span class="service-no">i.</span>
+              <h3>Payment product development</h3>
+              <p>Design, develop and maintain payment software for the hardware, operating systems and processor environments your product needs to support. We can work from an existing specification or help shape the technical solution.</p>
+              <span class="outcome">Build and evolve products without having to staff every specialist skill in-house.</span>
+            </article>
+            <article class="service reveal">
+              <span class="service-no">ii.</span>
+              <h3>Payment device integration</h3>
+              <p>Integrate payment terminals and peripherals with POS and business applications. We work through device APIs, communication layers and platform-specific behaviour to make integrations dependable.</p>
+              <span class="outcome">Bring device support to your application with less integration effort.</span>
+            </article>
+            <article class="service reveal">
+              <span class="service-no">iii.</span>
+              <h3>Processor and message integration</h3>
+              <p>Develop and maintain processor connections, transaction message handling and the supporting software needed to exchange payment data reliably across systems.</p>
+              <span class="outcome">Add or maintain processor connectivity with an experienced engineering team.</span>
+            </article>
+            <article class="service reveal">
+              <span class="service-no">iv.</span>
+              <h3>Payment solution testing</h3>
+              <p>Test payment applications and integrations across functional flows, device behaviour, error conditions and regression scenarios. We focus on the cases that matter in real transaction environments.</p>
+              <span class="outcome">Find integration and transaction-flow issues before they reach production.</span>
+            </article>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Boutique Advantage Section -->
-    <section class="boutique-section">
-        <div class="container">
-            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 600;">The Long-Term Partnership Advantage</h2>
-            <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">Why US payment industry leaders choose enduring relationships over project-based providers</p>
-            
-            <div class="boutique-grid">
-                <div class="boutique-card">
-                    <div class="boutique-icon">🎯</div>
-                    <h3 style="margin-bottom: 1rem; font-weight: 600;">Deep Business Understanding</h3>
-                    <p>After multiple years of working together, we know your business better than your own teams. We understand your processes, pain points, and growth trajectory, delivering solutions that truly fit your long-term vision.</p>
-                </div>
-                
-                <div class="boutique-card">
-                    <div class="boutique-icon">🇺🇸</div>
-                    <h3 style="margin-bottom: 1rem; font-weight: 600;">Evolving US Market Mastery</h3>
-                    <p>16+ years with our longest client means we've navigated every major US payment industry evolution together, from EMV to real-time payments to mobile payments to emerging fintech trends.</p>
-                </div>
-                
-                <div class="boutique-card">
-                    <div class="boutique-icon">⚡</div>
-                    <h3 style="margin-bottom: 1rem; font-weight: 600;">Institutional Knowledge Retention</h3>
-                    <p>Unlike project-based providers, our multi-year partnerships mean zero knowledge loss. Every lesson learned, every optimization discovered, every edge case handled becomes part of your institutional advantage.</p>
-                </div>
-                
-                <div class="boutique-card">
-                    <div class="boutique-icon">🤝</div>
-                    <h3 style="margin-bottom: 1rem; font-weight: 600;">Strategic Partnership Investment</h3>
-                    <p>When clients stay over multiple years, we invest differently. We become stakeholders in your success, not just vendors executing tasks. This long-term view drives innovation and continuous improvement.</p>
-                </div>
-            </div>
+    <section class="sand" id="experience">
+      <div class="wrap section-grid">
+        <div class="section-label"><b>03</b><span>Experience</span></div>
+        <div>
+          <h2 class="section-title reveal">The value of a team that stays.</h2>
+          <p class="section-intro reveal" style="margin-bottom:0">In payment technology, understanding the history of a product can be as important as understanding its code. Long client relationships allow us to build that context over time.</p>
+          <div class="timeline">
+            <article class="milestone reveal"><strong>2004</strong><p>CIG begins its journey in the US payments technology industry.</p></article>
+            <article class="milestone reveal"><strong>2009</strong><p>Our longest-running client relationship begins and continues today.</p></article>
+            <article class="milestone reveal"><strong>2018</strong><p>Our current period of full client retention begins.</p></article>
+            <article class="milestone reveal"><strong>Today</strong><p>Long-term relationships and accumulated payments knowledge continue to shape our work.</p></article>
+          </div>
+          <div class="relationship-grid">
+            <article class="relationship reveal"><h3>Institutional knowledge</h3><p>We build familiarity with client architectures, processors, certifications and the reasoning behind earlier technical decisions.</p></article>
+            <article class="relationship featured reveal"><h3>A continuing engineering partner</h3><p>As client products and teams evolve, we provide continuity and context that can be difficult to recreate with a new vendor.</p></article>
+            <article class="relationship reveal"><h3>Knowledge that compounds</h3><p>Each release, integration and production issue adds to the team's understanding of the client's environment.</p></article>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title">US Payment-Focused Solutions</h2>
-            <p style="text-align: center; font-size: 1.2rem; color: #525252; margin-bottom: 4rem;">Specialized capabilities refined through decades of partnership, not months of discovery</p>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <h3>US Payment Product Evolution</h3>
-                    <p><strong>Long-Term Partnership Advantage:</strong> We don't just build payment products; we evolve them alongside your business. Our longest partnership spans the entire modern US payments era, from legacy dial-up systems to cutting-edge fintech solutions. This continuity means every enhancement builds on deep institutional knowledge.</p>
-                </div>
-
-                <div class="service-card">
-                    <h3>Strategic US Processor Relationships</h3>
-                    <p><strong>Multi-Year Integration Mastery:</strong> After years of partnership, we've built and optimized integrations with every major US processor through multiple API versions and requirement changes. Our clients benefit from this accumulated expertise and established relationships.</p>
-                </div>
-
-                <div class="service-card">
-                    <h3>Compliance Evolution Management</h3>
-                    <p><strong>Long-Term Regulatory Navigation:</strong> We've guided our partners through every major US payment regulation change since 2004. From PCI-DSS updates to state-level requirements. Our long-term partnerships ensure continuous compliance without disruption.</p>
-                </div>
-
-                <div class="service-card">
-                    <h3>Strategic Technology Roadmapping</h3>
-                    <p><strong>Multi-Decade Vision:</strong> Long-Term partnerships enable true strategic planning. We help clients navigate technology decisions with a long-term view, ensuring today's implementations support tomorrow's growth in the evolving US payments landscape.</p>
-                </div>
-            </div>
-
-            <!-- Long-term Partnership Models -->
-            <div style="margin-top: 5rem;">
-                <h3 style="text-align: center; font-size: 2rem; color: #161616; margin-bottom: 3rem; font-weight: 600;">Partnership Models That Last</h3>
-                <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-                    <div class="service-card" style="border-left-color: #da1e28;">
-                        <h4 style="color: #161616; font-weight: 600; margin-bottom: 1rem;">Strategic Technology Partnerships</h4>
-                        <p><strong>Dedicated Teams:</strong> Become a true extension of your organization with dedicated teams that grow with your business. Our longest client partnership began in 2009 and continues to drive innovation today. Perfect for payment companies seeking stable, long-term technology advancement.</p>
-                    </div>
-
-                    <div class="service-card" style="border-left-color: #da1e28;">
-                        <h4 style="color: #161616; font-weight: 600; margin-bottom: 1rem;">Evolution-Ready Integrations</h4>
-                        <p><strong>Multi-Year Integration Mastery:</strong> Partnerships spanning regulatory changes, processor updates, and market evolution. We've navigated every major US payment industry transformation with our clients ensuring continuity through change.</p>
-                    </div>
-
-                    <div class="service-card" style="border-left-color: #da1e28;">
-                        <h4 style="color: #161616; font-weight: 600; margin-bottom: 1rem;">Institutional Knowledge Partnerships</h4>
-                        <p><strong>Deep Business Integration:</strong> After years of partnership, we know your business architecture, compliance requirements, and growth trajectory. This institutional knowledge translates to faster delivery and strategic recommendations that truly fit your vision.</p>
-                    </div>
-                </div>
-            </div>
+    <section id="clients">
+      <div class="wrap section-grid">
+        <div class="section-label"><b>04</b><span>Who we work with</span></div>
+        <div>
+          <h2 class="section-title reveal">For businesses building and connecting payment technology.</h2>
+          <p class="section-intro reveal">Our work is most relevant to companies whose products depend on reliable payment-device, POS or processor integration.</p>
+          <div class="audience-grid">
+            <article class="audience reveal"><h3>Payment software companies</h3><p>Extend existing products with payment-device support, processor integrations and new capabilities or develop a product platform with an experienced engineering partner.</p></article>
+            <article class="audience reveal"><h3>POS and integration providers</h3><p>Connect terminals, peripherals and payment systems to the applications your customers use, supported by disciplined integration and quality assurance.</p></article>
+            <article class="audience reveal"><h3>Payment-focused businesses</h3><p>Develop or maintain tailored software that supports your payment operations, integrations and technology roadmap.</p></article>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">Built for Enduring Partnerships Since 2004</h2>
-            
-            <div class="about-content">
-                <div class="about-text">
-                    <p style="font-size: 1.3rem; color: #161616; font-weight: 500; margin-bottom: 2rem;">The boutique IT services company built for decades-long partnerships with payment solution providers.</p>
-                    
-                    <p style="margin-bottom: 1.5rem;"><strong>Proven Long-Term Success:</strong> Our client relationships average 10+ years, with our longest partnership spanning over 16 years since 2009. This isn't just about project delivery, it's about growing together through every evolution of the US payments landscape.</p>
-                    
-                    <p style="margin-bottom: 2rem;"><strong>Partnership Over Projects:</strong> While others chase quarterly contracts, we build multi-decade relationships. Our shortest ongoing engagement started in 2018, proving that our value compounds over time. Clients don't just hire us, they invest in us as strategic partners.</p>
-
-                    <div style="background: #f4f4f4; padding: 2rem; border-radius: 8px; border-left: 4px solid #0f62fe;">
-                        <h3 style="color: #161616; margin-bottom: 1rem; font-weight: 600;">Why Long-Term Partnerships Win</h3>
-                        <p style="margin-bottom: 1rem;"><strong>Institutional Knowledge = Competitive Advantage</strong></p>
-                        <p>Every year of partnership compounds your advantage. In a year, we know your systems, understand your challenges, and can predict your needs. This deep integration means faster delivery, strategic recommendations, and solutions that fit your business perfectly. Our longest ongoing partnership has evolved through three major payment industry transformations. Now that accumulated wisdom is your competitive edge.</p>
-                    </div>
-                </div>
-                
-                <div class="about-stats">
-                    <div class="stat">
-                        <span class="stat-number">2004</span>
-                        <span class="stat-label">Founded</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">10+ Years</span>
-                        <span class="stat-label">Average Client Engagement</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">2009</span>
-                        <span class="stat-label">Longest Ongoing Engagement</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Retention Rate since 2018</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Long-term Value Propositions -->
-            <div style="margin-top: 5rem;">
-                <h3 style="text-align: center; font-size: 2rem; color: #161616; margin-bottom: 3rem; font-weight: 600;">The Compound Value of Long-Term Partnership</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-                    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                        <div style="background: #0f62fe; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">1</div>
-                        <h4 style="color: #161616; margin-bottom: 1rem; font-weight: 600;">Short-Term: Foundation</h4>
-                        <p style="color: #525252; font-size: 0.95rem;">Learning your business, building core systems, establishing processes and relationships</p>
-                    </div>
-                    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                        <div style="background: #0f62fe; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">2</div>
-                        <h4 style="color: #161616; margin-bottom: 1rem; font-weight: 600;">Medium-Term: Optimization</h4>
-                        <p style="color: #525252; font-size: 0.95rem;">Deep business understanding drives efficiency gains and strategic enhancements</p>
-                    </div>
-                    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                        <div style="background: #0f62fe; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">3</div>
-                        <h4 style="color: #161616; margin-bottom: 1rem; font-weight: 600;">Long-Term: Innovation</h4>
-                        <p style="color: #525252; font-size: 0.95rem;">Institutional knowledge enables predictive solutions and strategic technology leadership</p>
-                    </div>
-                    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                        <div style="background: #0f62fe; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">4</div>
-                        <h4 style="color: #161616; margin-bottom: 1rem; font-weight: 600;">Result: Market Leadership</h4>
-                        <p style="color: #525252; font-size: 0.95rem;">Together we become industry leaders, setting standards others follow</p>
-                    </div>
-                </div>
-            </div>
+    <section class="closing" id="contact">
+      <div class="wrap closing-grid">
+        <div>
+          <h2>Have a payment technology challenge?</h2>
+          <p class="closing-copy">Tell us what you are building, integrating or trying to improve. We will have a straightforward conversation about whether our experience is relevant and how we could help.</p>
         </div>
+        <div class="contact-details">
+          <div><small>Email</small><a href="mailto:info@cigworks.com">info@cigworks.com</a></div>
+          <div><small>Phone</small><a href="tel:+914040160581">+91 40 4016 0581</a></div>
+          <div><small>Location</small><address>27, Akash Enclave, PO JJ Nagar,<br>Secunderabad, India 500 084</address></div>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <h2 class="section-title" style="color: white;">Ready for a Partnership That Lasts Decades?</h2>
-                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Join payment industry leaders who've trusted us over decades. Experience the compound advantage of true long-term partnership.</p>
-                
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <svg class="contact-icon" viewBox="0 0 24 24">
-                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                        </svg>
-                        <div>
-                            <strong>Phone</strong><br>
-                            +91-40-40160581
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <svg class="contact-icon" viewBox="0 0 24 24">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                        <div>
-                            <strong>Long-Term Partnership Inquiries</strong><br>
-                            info@cigworks.com
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <svg class="contact-icon" viewBox="0 0 24 24">
-                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                        </svg>
-                        <div>
-                            <strong>Location</strong><br>
-                            27, Akash Enclave,<br>PO JJ Nagar,<br>Secunderabad,<br>INDIA - 500 084
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 CIG Solutions. All rights reserved. | Long-Term Payment Technology Partnerships Since 2004</p><br>
-            <p>CIG Solutions Private Limited | Phone: +91-40-40160581 | Email: info@cigworks.com | 27, Akash Enclave, PO JJ Nagar, Secunderabad, INDIA - 500 084</p>
-        </div>
-    </footer>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const headerHeight = document.querySelector('header').offsetHeight;
-                    const targetPosition = target.offsetTop - headerHeight;
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Add scroll effect to service cards
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> CIG Solutions Private Limited. All rights reserved.</span>
+      <span>Specialty IT Services for the US Payments Industry</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+  </script>
+</body>
+</html>
